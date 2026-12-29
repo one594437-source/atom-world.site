@@ -1,0 +1,808 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ATOM – Persönliche Schulungen und Lebensentwicklung</title>
+
+<meta name="description" content="ATOM – Individuelle 1:1 Schulungen, Menschenführung und persönliche Entwicklung. Entdecke neue Möglichkeiten für dein Leben.">
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  color: #14243a;
+  background: #fff;
+  line-height: 1.65;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+header {
+  position: sticky;
+  top: 0;
+  background: white;
+  border-bottom: 1px solid #e8edf3;
+  z-index: 10;
+}
+
+nav {
+  max-width: 1160px;
+  margin: auto;
+  padding: 18px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  font-size: 30px;
+  font-weight: 900;
+  letter-spacing: 3px;
+  color: #10233f;
+}
+
+.links {
+  display: flex;
+  gap: 22px;
+  flex-wrap: wrap;
+  font-size: 14px;
+  font-weight: bold;
+  color: #243b5a;
+}
+
+.links a:hover {
+  color: #2870b8;
+}
+
+.hero {
+  background: #eaf2fa;
+  padding: 85px 24px 75px;
+  text-align: center;
+}
+
+.hero-inner {
+  max-width: 900px;
+  margin: auto;
+}
+
+.eyebrow {
+  color: #1f5f9e;
+  font-weight: bold;
+  letter-spacing: 3px;
+  font-size: 14px;
+  margin-bottom: 18px;
+}
+
+h1 {
+  font-size: clamp(42px, 7vw, 76px);
+  line-height: 1.08;
+  color: #10233f;
+}
+
+.tagline {
+  font-size: clamp(22px, 3vw, 30px);
+  color: #1f5f9e;
+  font-weight: bold;
+  margin: 24px 0;
+}
+
+.intro {
+  max-width: 720px;
+  margin: auto;
+  color: #50657d;
+  font-size: 18px;
+}
+
+.hero-highlight {
+  margin-top: 30px;
+  font-size: 20px;
+  font-weight: bold;
+  color: #10233f;
+}
+
+.arrow {
+  font-size: 38px;
+  color: #1f5f9e;
+  margin-top: 28px;
+  animation: move 1.5s infinite;
+}
+
+@keyframes move {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(9px); }
+}
+
+.cta {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 17px 30px;
+  background: #1f5f9e;
+  color: white;
+  border-radius: 10px;
+  font-size: 17px;
+  font-weight: bold;
+  transition: .2s;
+  border: none;
+  cursor: pointer;
+}
+
+.cta:hover {
+  background: #123f70;
+  transform: translateY(-2px);
+}
+
+.section {
+  max-width: 1080px;
+  margin: auto;
+  padding: 65px 24px;
+}
+
+.section h2 {
+  font-size: 32px;
+  color: #10233f;
+  margin-bottom: 18px;
+}
+
+.section-intro {
+  color: #50657d;
+  font-size: 17px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-top: 30px;
+}
+
+.card {
+  padding: 28px;
+  border: 1px solid #e2e9f1;
+  border-radius: 15px;
+  background: white;
+}
+
+.card h3 {
+  color: #10233f;
+  font-size: 21px;
+  margin-bottom: 12px;
+}
+
+.card p {
+  color: #5b6d82;
+}
+
+.process {
+  background: #f2f6fa;
+}
+
+.steps {
+  max-width: 800px;
+  margin: 28px auto 0;
+}
+
+.step {
+  padding: 18px 22px;
+  margin-bottom: 14px;
+  background: white;
+  border-radius: 12px;
+  border-left: 4px solid #1f5f9e;
+}
+
+.price {
+  background: #eaf2fa;
+  text-align: center;
+}
+
+.price-number {
+  font-size: 48px;
+  font-weight: 900;
+  color: #1f5f9e;
+  margin: 15px 0;
+}
+
+.final {
+  text-align: center;
+  padding: 70px 24px;
+}
+
+.final h2 {
+  font-size: 34px;
+  color: #10233f;
+  margin-bottom: 18px;
+}
+
+.final p {
+  max-width: 700px;
+  margin: auto;
+  color: #50657d;
+}
+
+.email-note {
+  margin-top: 22px;
+  font-size: 14px;
+  color: #65758a;
+}
+
+footer {
+  text-align: center;
+  background: #f2f5f8;
+  padding: 26px;
+  color: #65758a;
+  font-size: 13px;
+}
+
+footer a {
+  margin: 0 8px;
+  color: #1f5f9e;
+}
+
+/* Buchungsfenster – Gestaltung passend zum Original */
+
+.booking-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(16, 35, 63, 0.65);
+  padding: 20px;
+  overflow-y: auto;
+  align-items: center;
+  justify-content: center;
+}
+
+.booking-modal.active {
+  display: flex;
+}
+
+.booking-box {
+  width: 100%;
+  max-width: 480px;
+  background: white;
+  border-radius: 15px;
+  padding: 32px;
+  position: relative;
+  box-shadow: 0 12px 45px rgba(0,0,0,.2);
+  margin: auto;
+}
+
+.booking-close {
+  position: absolute;
+  right: 17px;
+  top: 12px;
+  background: transparent;
+  border: none;
+  font-size: 29px;
+  color: #10233f;
+  cursor: pointer;
+}
+
+.booking-box h2 {
+  color: #10233f;
+  font-size: 28px;
+  margin-bottom: 12px;
+}
+
+.booking-description {
+  color: #50657d;
+  font-size: 15px;
+  margin-bottom: 20px;
+}
+
+.booking-price {
+  background: #eaf2fa;
+  padding: 16px;
+  border-radius: 10px;
+  color: #1f5f9e;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+.booking-box label {
+  display: block;
+  font-size: 14px;
+  font-weight: bold;
+  color: #243b5a;
+  margin: 15px 0 6px;
+}
+
+.booking-box input {
+  width: 100%;
+  border: 1px solid #d5dfeb;
+  border-radius: 8px;
+  padding: 13px;
+  font-size: 15px;
+  color: #14243a;
+}
+
+.booking-box input:focus {
+  outline: 2px solid #1f5f9e;
+  border-color: #1f5f9e;
+}
+
+.booking-submit {
+  width: 100%;
+  margin-top: 22px;
+}
+
+.booking-small {
+  font-size: 12px;
+  color: #65758a;
+  margin-top: 15px;
+}
+
+.booking-success,
+.booking-error {
+  display: none;
+  padding: 16px;
+  margin-top: 18px;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.booking-success {
+  background: #eaf5ed;
+  color: #245c35;
+  border: 1px solid #c8e1cf;
+}
+
+.booking-error {
+  background: #fff0ed;
+  color: #8c3025;
+  border: 1px solid #edc9c1;
+}
+
+.booking-honeypot {
+  position: absolute;
+  left: -9999px;
+}
+
+@media(max-width: 800px) {
+  .cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media(max-width: 600px) {
+  nav {
+    padding: 14px 18px;
+  }
+
+  .links {
+    gap: 12px;
+    font-size: 12px;
+  }
+
+  .hero {
+    padding: 55px 18px;
+  }
+
+  .section {
+    padding: 45px 18px;
+  }
+
+  .booking-box {
+    padding: 27px 20px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<nav>
+<a class="brand" href="index.html">ATOM</a>
+
+<div class="links">
+<a href="index.html">Startseite</a>
+<a href="atom-veggies.html">Atom Veggies</a>
+<a href="parken-in-wien.html">Parken in Wien</a>
+<a href="sprawy-urzedowe-wien.html">Sprawy Urzędowe Wien</a>
+</div>
+</nav>
+</header>
+
+<main>
+
+<section class="hero">
+<div class="hero-inner">
+
+<div class="eyebrow">ATOM · PERSÖNLICHE ENTWICKLUNG</div>
+
+<h1>ATOM</h1>
+
+<p class="tagline">
+Dein Leben. Deine Entwicklung. Deine Zukunft.
+</p>
+
+<p class="intro">
+Ich unterrichte Menschen individuell im persönlichen
+1:1-Training. Ich zeige dir neue Perspektiven,
+unterstütze dich bei deiner persönlichen Entwicklung
+und vermittle dir, wie du dein Leben bewusster
+gestalten und verbessern kannst.
+</p>
+
+<p class="hero-highlight">
+Du möchtest etwas verändern? Dann lass uns beginnen!
+</p>
+
+<div class="arrow">↓</div>
+
+<a class="cta" href="#buchung" onclick="openBooking(); return false;">
+ERSTGESPRÄCH VERBINDLICH BUCHEN – 250 €
+</a>
+
+</div>
+</section>
+
+
+<section class="section">
+
+<h2>Was erwartet dich bei ATOM?</h2>
+
+<p class="section-intro">
+Jeder Mensch ist anders. Deshalb gibt es bei mir keine
+Schulung von der Stange. Wir sprechen persönlich über
+deine Situation und deine Ziele.
+</p>
+
+<div class="cards">
+
+<article class="card">
+<h3>Persönliche Entwicklung</h3>
+<p>
+Ich zeige dir neue Denkweisen und Möglichkeiten,
+wie du dein Leben bewusster gestalten und
+deine persönlichen Ziele verfolgen kannst.
+</p>
+</article>
+
+<article class="card">
+<h3>Menschenführung</h3>
+<p>
+Lerne Menschen besser zu verstehen,
+Verantwortung zu übernehmen und deine
+Kommunikation und Führungsfähigkeiten zu entwickeln.
+</p>
+</article>
+
+<article class="card">
+<h3>Individuelle 1:1 Schulung</h3>
+<p>
+Du bekommst meine persönliche Aufmerksamkeit.
+Wir arbeiten gemeinsam an deinen Themen,
+deinen Fragen und deinen individuellen Zielen.
+</p>
+</article>
+
+</div>
+</section>
+
+
+<section class="process">
+
+<div class="section">
+
+<h2>So beginnen wir gemeinsam</h2>
+
+<div class="steps">
+
+<div class="step">
+<strong>1. Formular ausfüllen</strong>
+<p>
+Du gibst deinen Vornamen, deine E-Mail-Adresse
+und deine Telefonnummer im Buchungsformular bekannt.
+</p>
+</div>
+
+<div class="step">
+<strong>2. Pro-forma-Rechnung erhalten</strong>
+<p>
+Nach dem Absenden des Formulars erhältst du per E-Mail
+eine Pro-forma-Rechnung über 250 € für dein
+60-minütiges Online-Erstgespräch.
+</p>
+</div>
+
+<div class="step">
+<strong>3. Zahlung und Terminvereinbarung</strong>
+<p>
+Sobald deine Zahlung eingegangen ist, vereinbaren
+wir deinen persönlichen Termin für das Online-Erstgespräch.
+</p>
+</div>
+
+<div class="step">
+<strong>4. Unser 60-minütiges Online-Erstgespräch</strong>
+<p>
+Wir sprechen gemeinsam über deine aktuelle Situation,
+deine Wünsche, deine Fragen und deine Ziele.
+Dabei finden wir heraus, welche Schulung und
+Begleitung für dich sinnvoll ist.
+</p>
+</div>
+
+<div class="step">
+<strong>5. Dein persönlicher Kostenvoranschlag</strong>
+<p>
+Nach unserem Gespräch erhältst du einen individuellen
+Kostenvoranschlag für die weitere Schulung und Begleitung.
+Du entscheidest anschließend in Ruhe, ob du
+mit der Schulung beginnen möchtest.
+</p>
+</div>
+
+</div>
+
+</div>
+</section>
+
+
+<section class="price">
+
+<div class="section">
+
+<h2>Dein erster Schritt</h2>
+
+<p>
+Dein persönliches Erstgespräch findet online statt
+und dauert 60 Minuten.
+</p>
+
+<div class="price-number">250 €</div>
+
+<p>
+Der Betrag gilt für das 60-minütige Online-Erstgespräch
+inklusive der gemeinsamen Besprechung deiner Wünsche,
+Ziele und deines individuellen Schulungsbedarfs.
+</p>
+
+<br>
+
+<a class="cta" href="#buchung" onclick="openBooking(); return false;">
+ERSTGESPRÄCH JETZT BUCHEN
+</a>
+
+</div>
+</section>
+
+
+<section class="final">
+
+<h2>Alles beginnt mit einem Gespräch.</h2>
+
+<p>
+Du möchtest etwas lernen, verändern oder
+neue Perspektiven entdecken?
+
+Dann mach den ersten Schritt.
+In unserem 60-minütigen Online-Erstgespräch
+finden wir gemeinsam heraus, was du brauchst.
+Anschließend erhältst du deinen individuellen
+Kostenvoranschlag für die weitere Schulung.
+</p>
+
+<div class="arrow">↓</div>
+
+<a class="cta" href="#buchung" onclick="openBooking(); return false;">
+ERSTGESPRÄCH VERBINDLICH BUCHEN – 250 €
+</a>
+
+<p class="email-note">
+Nach dem Absenden des Formulars erhältst du deine
+Pro-forma-Rechnung über 250 € per E-Mail.
+
+Nach Zahlungseingang vereinbaren wir deinen Termin
+für das Online-Erstgespräch.
+
+Ich freue mich darauf, dich kennenzulernen!
+</p>
+
+<h2 style="margin-top:35px;">Bis bald!</h2>
+
+<strong>Dein ATOM</strong>
+
+</section>
+
+</main>
+
+<footer>
+© ATOM ·
+<a href="impressum.html">Impressum</a>
+</footer>
+
+
+<!-- BUCHUNGSFORMULAR -->
+
+<div class="booking-modal" id="bookingModal" onclick="outsideClose(event)">
+
+<div class="booking-box">
+
+<button class="booking-close" type="button" onclick="closeBooking()" aria-label="Schließen">
+&times;
+</button>
+
+<div class="eyebrow">ATOM · ONLINE-ERSTGESPRÄCH</div>
+
+<h2>Dein erster Schritt.</h2>
+
+<p class="booking-description">
+Fülle das Formular aus und fordere deine
+Pro-forma-Rechnung für das 60-minütige
+Online-Erstgespräch an.
+</p>
+
+<div class="booking-price">
+60 Minuten Online-Erstgespräch – 250 €
+</div>
+
+<form id="bookingForm">
+
+<label for="firstName">Vorname *</label>
+<input
+type="text"
+id="firstName"
+name="firstName"
+autocomplete="given-name"
+maxlength="80"
+required
+>
+
+<label for="email">E-Mail-Adresse *</label>
+<input
+type="email"
+id="email"
+name="email"
+autocomplete="email"
+maxlength="150"
+required
+>
+
+<label for="phone">Telefonnummer *</label>
+<input
+type="tel"
+id="phone"
+name="phone"
+autocomplete="tel"
+maxlength="40"
+required
+>
+
+<div class="booking-honeypot" aria-hidden="true">
+<label for="website">Website</label>
+<input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+</div>
+
+<button type="submit" class="cta booking-submit" id="submitButton">
+PRO-FORMA-RECHNUNG ANFORDERN
+</button>
+
+<p class="booking-small">
+Mit dem Absenden forderst du die Pro-forma-Rechnung
+über 250 € für das Online-Erstgespräch an.
+Dein Termin wird nach Zahlungseingang vereinbart.
+</p>
+
+<div class="booking-success" id="successMessage">
+<strong>Vielen Dank!</strong><br><br>
+Deine Buchungsdaten wurden zur Übermittlung gesendet.
+Du erhältst deine Pro-forma-Rechnung über 250 € per E-Mail.
+Bitte überprüfe auch deinen Spam-Ordner.<br><br>
+Nach Zahlungseingang vereinbaren wir deinen Termin
+für das 60-minütige Online-Erstgespräch.
+</div>
+
+<div class="booking-error" id="errorMessage">
+Es ist ein Fehler aufgetreten. Bitte versuche es erneut
+oder schreibe an one594437@gmail.com.
+</div>
+
+</form>
+
+</div>
+</div>
+
+
+<script>
+const ATOM_SCRIPT_URL =
+"https://script.google.com/macros/s/AKfycbyphmTeVeX_FXXIWZnPgSf1__Hbdl5v73FgUcmYS631VnyjCfv6dgQkuIYFstv5vZTxgw/exec";
+
+function openBooking() {
+  document.getElementById("bookingModal").classList.add("active");
+  document.body.style.overflow = "hidden";
+}
+
+function closeBooking() {
+  document.getElementById("bookingModal").classList.remove("active");
+  document.body.style.overflow = "";
+}
+
+function outsideClose(event) {
+  if (event.target.id === "bookingModal") {
+    closeBooking();
+  }
+}
+
+document.addEventListener("keydown", function(event) {
+  if (event.key === "Escape") {
+    closeBooking();
+  }
+});
+
+const bookingForm = document.getElementById("bookingForm");
+
+bookingForm.addEventListener("submit", async function(event) {
+  event.preventDefault();
+
+  const submitButton = document.getElementById("submitButton");
+  const successMessage = document.getElementById("successMessage");
+  const errorMessage = document.getElementById("errorMessage");
+
+  successMessage.style.display = "none";
+  errorMessage.style.display = "none";
+
+  if (!bookingForm.reportValidity()) {
+    return;
+  }
+
+  const firstName = document.getElementById("firstName").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const phone = document.getElementById("phone").value.trim();
+  const website = document.getElementById("website").value.trim();
+
+  if (!firstName || !email || !phone) {
+    errorMessage.textContent = "Bitte fülle alle Pflichtfelder aus.";
+    errorMessage.style.display = "block";
+    return;
+  }
+
+  if (website) {
+    return;
+  }
+
+  const formData = new URLSearchParams();
+  formData.append("firstName", firstName);
+  formData.append("email", email);
+  formData.append("phone", phone);
+  formData.append("website", website);
+
+  submitButton.disabled = true;
+  submitButton.textContent = "WIRD ÜBERMITTELT ...";
+
+  try {
+    await fetch(ATOM_SCRIPT_URL, {
+      method: "POST",
+      mode: "no-cors",
+      body: formData
+    });
+
+    successMessage.style.display = "block";
+    bookingForm.reset();
+
+    submitButton.style.display = "none";
+
+  } catch (error) {
+    errorMessage.style.display = "block";
+    submitButton.disabled = false;
+    submitButton.textContent = "PRO-FORMA-RECHNUNG ANFORDERN";
+  }
+});
+</script>
+
+</body>
+</html>
